@@ -7,7 +7,7 @@ abstract class BaseCharacter implements Character {
     protected boolean isGuarding = false;
 
     /**
-     * Preconditions: name , hp , attack , defense , speed
+     * Preconditions: name != null , hp >0  , attack >=0  , defense >= 0, speed>= 0
      *
      * Postconditions: คืนค่าอ็อบเจกต์ BaseCharacter ที่สร้างขึ้นใหม่
      *
@@ -22,9 +22,6 @@ abstract class BaseCharacter implements Character {
         this.speed = speed;
     }
 
-    @Override
-    public String getName() { return name; }
-
     /**
      *
      * Preconditions: ไม่มี
@@ -33,9 +30,10 @@ abstract class BaseCharacter implements Character {
      *
      * Side Effects: ไม่มี
      */
-
     @Override
-    public int getHP() { return hp; }
+    public String getName() { return name; }
+
+
 
     /**
      *
@@ -45,7 +43,17 @@ abstract class BaseCharacter implements Character {
      *
      * Side Effects: ไม่มี
      */
+    @Override
+    public int getHP() { return hp; }
 
+    /**
+     * Preconditions: amount >= 0
+     *
+     * Postconditions: ไม่มี (เป็นเมธอด void)
+     *
+     * Side Effects: ลดค่า hp ของตัวละครลง (โดยให้ hp >= 0 เสมอ), รีเซ็ตค่า isGuarding = false และแสดงผลข้อความทางหน้าจอ
+     *
+     */
     @Override
     public void takeDamage(int amount) {
         int damage = amount - defense;
@@ -63,21 +71,6 @@ abstract class BaseCharacter implements Character {
     }
 
     /**
-     * Preconditions: amount
-     *
-     * Postconditions: ไม่มี (เป็นเมธอด void)
-     *
-     * Side Effects: ลดค่า hp ของตัวละครลง (โดยให้ hp >= 0 เสมอ), รีเซ็ตค่า isGuarding = false และแสดงผลข้อความทางหน้าจอ
-     *
-     */
-
-    @Override
-    public void equip(Accessory item) {
-        System.out.println(name + " สวมใส่ " + item.getItemName());
-        item.applyEffect(this);
-    }
-
-    /**
      *
      * Preconditions: item != null
      *
@@ -85,12 +78,12 @@ abstract class BaseCharacter implements Character {
      *
      * Side Effects: เรียกใช้ item.applyEffect(this) เพื่อเพิ่มค่าสถานะของตัวละคร และแสดงผลข้อความทางหน้าจอ
      */
-
     @Override
-    public void unequip(Accessory item) {
-        System.out.println(name + " ถอด " + item.getItemName());
-        item.removeEffect(this);
+    public void equip(Accessory item) {
+        System.out.println(name + " สวมใส่ " + item.getItemName());
+        item.applyEffect(this);
     }
+
     /**
      * Preconditions: item != null
      *
@@ -98,4 +91,9 @@ abstract class BaseCharacter implements Character {
      *
      * Side Effects: เรียกใช้ item.removeEffect(this) เพื่อลดค่าสถานะของตัวละคร และแสดงผลข้อความทางหน้าจอ
      */
+    @Override
+    public void unequip(Accessory item) {
+        System.out.println(name + " ถอด " + item.getItemName());
+        item.removeEffect(this);
+    }
 }
